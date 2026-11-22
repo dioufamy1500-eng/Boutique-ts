@@ -85,3 +85,13 @@ function afficherCatalogue(): void {
 }
 
 afficherCatalogue();
+
+import type { LignePanier } from "./types.ts";
+import { ajouterAuPanier, retirerDuPanier, nombreArticles, totalPanier } from "./panier.ts";
+
+let essai: LignePanier[] = [];
+essai = ajouterAuPanier(essai, catalogue[0]);
+essai = ajouterAuPanier(essai, catalogue[0]);
+essai = ajouterAuPanier(essai, catalogue[2]);
+console.log(nombreArticles(essai), formatPrix(totalPanier(essai))); // attendu : 3 "62 000 F CFA"
+console.log(retirerDuPanier(essai, 1).length); // attendu : 1
