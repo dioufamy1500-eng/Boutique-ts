@@ -15,6 +15,7 @@ const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 
+
 import "./style.css";
 import type { Produit } from "./types.ts";
 import { catalogue } from "./catalogu.ts";
@@ -95,3 +96,61 @@ essai = ajouterAuPanier(essai, catalogue[0]);
 essai = ajouterAuPanier(essai, catalogue[2]);
 console.log(nombreArticles(essai), formatPrix(totalPanier(essai))); // attendu : 3 "62 000 F CFA"
 console.log(retirerDuPanier(essai, 1).length); // attendu : 1
+
+import "./style.css";
+import type { LignePanier, Produit } from "./types.ts";
+import { catalogue } from "./catalogue.ts";
+import { formatPrix } from "./outils.ts";
+import { ajouterAuPanier, retirerDuPanier, nombreArticles, totalPanier } from "./panier.ts";
+
+let panier: LignePanier[] = [];
+
+function creerCarte(produit: Produit): HTMLElement {
+  const carte = document.createElement("article");
+  carte.className = "carte";
+
+  const titre = document.createElement("h3");
+  titre.textContent = produit.nom;
+
+  const prix = document.createElement("p");
+  prix.className = "prix";
+  prix.textContent = formatPrix(produit.prix);
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  if (produit.stock === 0) {
+    bouton.textContent = "Épuisé";
+    bouton.disabled = true;
+  } else {
+    bouton.textContent = "Ajouter au panier";
+    bouton.addEventListener("click", () => {
+      panier = ajouterAuPanier(panier, produit);
+      afficherPanier();
+    });
+  }
+
+  carte.append(titre, prix, bouton);
+  return carte;
+}
+
+function creerLignePanier(ligne: LignePanier): HTMLLIElement {
+  const li = document.createElement("li");
+  li.textContent = `${ligne.quantite} x ${ligne.produit.nom} : ${formatPrix(ligne.produit.prix * ligne.quantite)} `;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.textContent = "Retirer";
+  bouton.addEventListener("click", () => {
+    panier = retirerDuPanier(panier, ligne.produit.id);
+    afficherPanier();
+  });
+
+  li.append(bouton);
+  return li;
+}
+
+function afficherPanier(): void {
+  listePanier.replaceChildren(...panier.map(creerLignePanier));
+  zoneTotal.textContent = formatPrix(totalPanier(panier));
+  compteur.textContent = String(nombreArticles(panier));
+}
