@@ -49,3 +49,39 @@ function afficherCatalogue(): void {
 }
 
 afficherCatalogue();
+
+
+import "./style.css";
+import type { Produit } from "./types.ts";
+import { catalogue } from "./catalogue.ts";
+import { formatPrix } from "./outils.ts";
+
+function creerCarte(produit: Produit): HTMLElement {
+  const carte = document.createElement("article");
+  carte.className = "carte";
+
+  const titre = document.createElement("h3");
+  titre.textContent = produit.nom;
+
+  const prix = document.createElement("p");
+  prix.className = "prix";
+  prix.textContent = formatPrix(produit.prix);
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  if (produit.stock === 0) {
+    bouton.textContent = "Épuisé";
+    bouton.disabled = true;
+  } else {
+    bouton.textContent = "Ajouter au panier";
+  }
+
+  carte.append(titre, prix, bouton);
+  return carte;
+}
+
+function afficherCatalogue(): void {
+  zoneCatalogue.replaceChildren(...catalogue.map(creerCarte));
+}
+
+afficherCatalogue();
