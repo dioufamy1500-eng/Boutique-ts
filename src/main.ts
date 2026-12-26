@@ -1,7 +1,7 @@
 import "./style.css";
 import "./enrichi.css";
 import { catalogue } from "./catalogue.ts";
-import { estTri, formatPrix, trierProduits } from "./outils.ts";
+import { estTri, formatPrix, panierVersTexte, texteVersPanier, trierProduits } from "./outils.ts";
 import {
   CODE_PROMO,
   TAUX_REMISE,
@@ -14,6 +14,8 @@ import {
   retirerDuPanier,
 } from "./panier.ts";
 import type { LignePanier, Produit, Tri } from "./types.ts";
+
+const CLE = "boutique-panier";
 
 // 1. Éléments de la page
 function trouver<T extends HTMLElement>(selecteur: string): T {
@@ -41,12 +43,13 @@ const champPromo = trouver<HTMLInputElement>("#code-promo");
 const messagePromo = trouver<HTMLParagraphElement>("#message-promo");
 
 // 2. État de l'application
-let panier: LignePanier[] = [];
+let panier: LignePanier[] = texteVersPanier(localStorage.getItem(CLE), catalogue);
 let tri: Tri = "aucun";
 let codePromo = "";
 
 function changerPanier(nouveau: LignePanier[]): void {
   panier = nouveau;
+  localStorage.setItem(CLE, panierVersTexte(panier));
   afficherPanier();
   afficherCatalogue();
 }
