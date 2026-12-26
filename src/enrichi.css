@@ -1,7 +1,44 @@
-.filtres { flex-wrap: wrap; }
-.stock { font-size: 14px; color: #6b7280; }
-.panier ul { list-style: none; padding: 0; }
-.actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+/* Partie 2 : habillage de la boutique (chargé après style.css) */
+:root { --accent: #14432f; --sombre: #14432f; --fond: #faf7f1; --bordure: #ece4d6; --texte: #24201a; --texte-doux: #756c5e; }
+.prix, .resume.total strong { color: #96651a; }
+
+.entete { position: sticky; top: 0; z-index: 10; background: #14432f; border-bottom: 4px solid #c8902f; }
+.entete p { padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.15); font-weight: 600; }
+
+/* Filtres */
+.filtres input, .filtres select { border-radius: 999px; padding: 10px 16px; }
+.filtres input { flex: 1; }
+
+/* Cartes */
+.carte { border: 1px solid var(--bordure); border-radius: 16px; padding: 20px; transition: transform 0.2s, box-shadow 0.2s; }
+.carte:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1); }
+.prix { font-size: 1.2rem; }
+.stock { padding: 3px 10px; border-radius: 999px; background: #f6ecd9; color: #7a5416; font-size: 0.8rem; }
+.carte button { width: 100%; margin-top: auto; padding: 10px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
+.carte button:hover:not(:disabled) { background: #0f3525; }
+.carte button:disabled { background: #e5e7eb; color: #9ca3af; }
+
+/* Panier */
+.panier { border-radius: 16px; padding: 20px; position: sticky; top: 96px; max-height: calc(100vh - 116px); overflow-y: auto; }
+#panier-vide { text-align: center; color: var(--texte-doux); }
+#lignes-panier { list-style: none; padding: 0; }
+#lignes-panier li { padding: 10px 0; border-bottom: 1px solid var(--bordure); }
+.actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+#lignes-panier button { margin: 0; min-width: 28px; border-radius: 8px; }
+#lignes-panier .actions button:last-child { margin-left: auto; border: 0; background: none; color: #dc2626; }
+#vider { width: 100%; margin: 12px 0; border-radius: 10px; }
+#vider:not(:disabled) { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+/* Code promo et résumé */
 #form-promo { display: flex; gap: 8px; }
-#code-promo { flex: 1; min-width: 0; padding: 6px; }
-.resume { display: flex; justify-content: space-between; margin: 6px 0; }
+#code-promo { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--bordure); border-radius: 10px; font: inherit; }
+#form-promo button { border: 0; border-radius: 10px; background: var(--sombre); color: #fff; }
+#form-promo button:hover { background: #0f3525; }
+#message-promo { font-size: 0.85rem; color: var(--texte-doux); }
+.resume { display: flex; justify-content: space-between; margin: 8px 0; }
+.resume.total { margin-top: 14px; padding-top: 14px; font-size: 1.2rem; font-weight: 700; }
+.resume.total strong { color: #96651a; }
+
+@media (max-width: 900px) {
+  .panier { position: static; max-height: none; }
+}
