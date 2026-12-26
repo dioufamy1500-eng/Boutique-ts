@@ -2,3 +2,6 @@
 .stock { font-size: 14px; color: #6b7280; }
 .panier ul { list-style: none; padding: 0; }
 .actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+#form-promo { display: flex; gap: 8px; }
+#code-promo { flex: 1; min-width: 0; padding: 6px; }
+.resume { display: flex; justify-content: space-between; margin: 6px 0; }
