@@ -1,3 +1,4 @@
+.filtres { flex-wrap: wrap; }
 .stock { font-size: 14px; color: #6b7280; }
 .panier ul { list-style: none; padding: 0; }
 .actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
